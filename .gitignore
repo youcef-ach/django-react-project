@@ -1,25 +1,34 @@
-# Logs
-logs
-*.log
+# Python & Django
+*.py[cod]
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Environment & Virtualenv
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+env/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Frontend Node
+node_modules/
+front/my-react-app/dist/
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env
