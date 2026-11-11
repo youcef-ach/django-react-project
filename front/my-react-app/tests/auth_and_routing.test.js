@@ -42,3 +42,4 @@ describe("Frontend Client - Auth Tokens & API Protocol", () => {
     assert.equal(invalidNote.content.trim().length, 0);
   });
 });
+
