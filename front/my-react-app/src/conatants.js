@@ -1,2 +1,1 @@
-export const accessKey = "key"
-export const refreshKey = "refresh"
+export * from "./constants";

@@ -7,6 +7,8 @@ from .models import Note
 from rest_framework.response import Response
 
 
+from rest_framework import status, generics
+
 class createUserView(generics.CreateAPIView):
     serializer_class = userSerializer
     queryset = User.objects.all()
@@ -15,11 +17,9 @@ class createUserView(generics.CreateAPIView):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         if not serializer.is_valid():
-            print("Serializer errors:", serializer.errors)
-            return Response("serializer error")
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         user = serializer.save()
-
-        return Response("messageUser created")
+        return Response({"message": "User created successfully", "username": user.username}, status=status.HTTP_201_CREATED)
 
 
 class createNoteView(generics.ListCreateAPIView):
